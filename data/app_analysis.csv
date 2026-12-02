@@ -1,0 +1,101 @@
+app_name,category,documentation_url,api_signal,authentication_signal,mcp_signal,research_status
+Salesforce,CRM and Sales,https://developer.salesforce.com/docs/platform/api-rest/guide/intro-rest.html,Not found,Not found,Not found,Needs verification
+HubSpot,CRM and Sales,https://developers.hubspot.com/docs/api/overview,api reference,Not found,Not found,Needs verification
+Pipedrive,CRM and Sales,https://developers.pipedrive.com,api reference,Not found,Not found,Needs verification
+Attio,CRM and Sales,https://docs.attio.com,rest api,Not found,Not found,Needs verification
+Twenty,CRM and Sales,https://docs.twenty.com/developers/extend/api,api reference,Not found,Not found,Needs verification
+Podio,CRM and Sales,https://developers.podio.com,api documentation,api key,Not found,Needs verification
+Zoho CRM,CRM and Sales,https://www.zoho.com/crm/developer/docs/,graphql api,Not found,Not found,Needs verification
+Close,CRM and Sales,https://developer.close.com,api documentation,oauth 2.0,model context protocol,Needs verification
+Copper,CRM and Sales,https://developer.copper.com,developer api,Not found,Not found,Needs verification
+DealCloud,CRM and Sales,https://api.docs.dealcloud.com,api reference,api key,Not found,Needs verification
+Zendesk,Support and Helpdesk,https://developer.zendesk.com,api reference,Not found,Not found,Needs verification
+Intercom,Support and Helpdesk,https://developers.intercom.com,Not found,Not found,Not found,Needs verification
+Freshdesk,Support and Helpdesk,https://developers.freshdesk.com,Not found,Not found,Not found,Needs verification
+Front,Support and Helpdesk,https://dev.frontapp.com,api reference,Not found,Not found,Needs verification
+Pylon,Support and Helpdesk,https://docs.usepylon.com,Not found,authentication,Not found,Needs verification
+LiveAgent,Support and Helpdesk,https://www.liveagent.com/api/,Not found,Not found,Not found,Needs verification
+Plain,Support and Helpdesk,https://www.plain.com/docs,api reference,Not found,Not found,Needs verification
+Help Scout,Support and Helpdesk,https://developer.helpscout.com,api documentation,Not found,Not found,Needs verification
+Gorgias,Support and Helpdesk,https://developers.gorgias.com,api documentation,Not found,Not found,Needs verification
+Gladly,Support and Helpdesk,https://developer.gladly.com,developer api,Not found,Not found,Needs verification
+Slack,Communications and Messaging,https://api.slack.com,Not found,Not found,mcp server,Needs verification
+Twilio,Communications and Messaging,https://www.twilio.com/docs,api reference,authentication,Not found,Needs verification
+Zoho Cliq,Communications and Messaging,https://www.zoho.com/cliq/help/restapi/,api documentation,oauth 2.0,Not found,Needs verification
+Lark,Communications and Messaging,https://open.larksuite.com,Not found,Not found,Not found,Needs verification
+Pumble,Communications and Messaging,https://pumble.com/api,Not found,Not found,Not found,Needs verification
+Discord,Communications and Messaging,https://discord.com/developers/docs,Not found,Not found,Not found,Needs verification
+Telegram,Communications and Messaging,https://core.telegram.org,Not found,Not found,Not found,Needs verification
+WhatsApp Business,Communications and Messaging,https://developers.facebook.com/docs/whatsapp,Not found,Not found,Not found,Needs verification
+Aircall,Communications and Messaging,https://developer.aircall.io,api reference,Not found,Not found,Needs verification
+Vonage,Communications and Messaging,https://developer.vonage.com,Not found,Not found,Not found,Needs verification
+Google Ads,Marketing and Advertising,https://developers.google.com/google-ads,Not found,Not found,Not found,Needs verification
+Meta Ads,Marketing and Advertising,https://developers.facebook.com/docs/marketing-apis,Not found,Not found,Not found,Needs verification
+LinkedIn Ads,Marketing and Advertising,https://learn.microsoft.com/linkedin/marketing,Not found,authentication,Not found,Needs verification
+GoHighLevel,Marketing and Advertising,https://highlevel.stoplight.io,Not found,Not found,Not found,Needs verification
+Mailchimp,Marketing and Advertising,https://mailchimp.com/developer,api reference,Not found,Not found,Needs verification
+Klaviyo,Marketing and Advertising,https://developers.klaviyo.com,api reference,Not found,mcp server,Needs verification
+systeme.io,Marketing and Advertising,https://systeme.io,Not found,Not found,Not found,Needs verification
+Pinterest,Marketing and Advertising,https://developers.pinterest.com,rest api,Not found,Not found,Needs verification
+Threads,Marketing and Advertising,https://developers.facebook.com/docs/threads,Not found,Not found,Not found,Needs verification
+SendGrid,Marketing and Advertising,https://www.twilio.com/docs/sendgrid,api reference,Not found,Not found,Needs verification
+Shopify,Ecommerce,https://shopify.dev,Not found,Not found,Not found,Needs verification
+WooCommerce,Ecommerce,https://woocommerce.com/document/woocommerce-rest-api,api documentation,api key,Not found,Needs verification
+BigCommerce,Ecommerce,https://developer.bigcommerce.com,api reference,Not found,Not found,Needs verification
+Salesforce Commerce Cloud,Ecommerce,https://developer.salesforce.com/docs/commerce,Not found,Not found,Not found,Needs verification
+Magento,Ecommerce,https://developer.adobe.com/commerce,Not found,Not found,Not found,Needs verification
+Squarespace,Ecommerce,https://developers.squarespace.com,Not found,Not found,Not found,Needs verification
+Ecwid,Ecommerce,https://api-docs.ecwid.com,Not found,Not found,Not found,Needs verification
+Gumroad,Ecommerce,https://gumroad.com/api,Not found,Not found,Not found,Needs verification
+Amazon Selling Partner,Ecommerce,https://developer-docs.amazon.com/sp-api,api documentation,Not found,Not found,Needs verification
+Fanbasis,Ecommerce,https://fanbasis.com,Not found,Not found,Not found,Needs verification
+DataForSEO,Data and SEO,https://docs.dataforseo.com,api reference,Not found,Not found,Needs verification
+SE Ranking,Data and SEO,https://seranking.com/api,Not found,Not found,Not found,Needs verification
+Ahrefs,Data and SEO,https://ahrefs.com/api,rest api,api key,Not found,Needs verification
+MrScraper,Data and SEO,https://docs.mrscraper.com,api reference,Not found,mcp server,Needs verification
+Apify,Data and SEO,https://docs.apify.com,Not found,Not found,Not found,Needs verification
+Firecrawl,Data and SEO,https://docs.firecrawl.dev,api reference,Not found,Not found,Needs verification
+Bright Data,Data and SEO,https://docs.brightdata.com,api reference,api key,Not found,Needs verification
+Sherlock,Data and SEO,https://github.com/sherlock-project/sherlock,Not found,Not found,Not found,Needs verification
+Waterfall.io,Data and SEO,https://waterfall.io,Not found,Not found,Not found,Needs verification
+Clay,Data and SEO,https://university.clay.com,Not found,Not found,Not found,Needs verification
+GitHub,Developer and Infrastructure,https://docs.github.com/rest,api documentation,Not found,Not found,Needs verification
+Vercel,Developer and Infrastructure,https://vercel.com/docs/rest-api,api reference,authentication,Not found,Needs verification
+Netlify,Developer and Infrastructure,https://docs.netlify.com/api,api reference,Not found,Not found,Needs verification
+Cloudflare,Developer and Infrastructure,https://developers.cloudflare.com/api,api reference,Not found,Not found,Needs verification
+Supabase,Developer and Infrastructure,https://supabase.com/docs,Not found,Not found,Not found,Needs verification
+Neo4j,Developer and Infrastructure,https://neo4j.com/docs/api,Not found,Not found,Not found,Needs verification
+Snowflake,Developer and Infrastructure,https://docs.snowflake.com,Not found,Not found,Not found,Needs verification
+MongoDB Atlas,Developer and Infrastructure,https://www.mongodb.com/docs/atlas/api,Not found,Not found,Not found,Needs verification
+Datadog,Developer and Infrastructure,https://docs.datadoghq.com/api,api reference,oauth,Not found,Needs verification
+Sentry,Developer and Infrastructure,https://docs.sentry.io/api,api reference,authentication,Not found,Needs verification
+Notion,Productivity,https://developers.notion.com,api reference,oauth,Not found,Needs verification
+Airtable,Productivity,https://airtable.com/developers,Not found,Not found,Not found,Needs verification
+Linear,Productivity,https://developers.linear.app,graphql api,oauth 2.0,Not found,Needs verification
+Jira,Productivity,https://developer.atlassian.com,Not found,Not found,Not found,Needs verification
+Asana,Productivity,https://developers.asana.com,Not found,Not found,Not found,Needs verification
+Monday.com,Productivity,https://developer.monday.com,Not found,Not found,Not found,Needs verification
+ClickUp,Productivity,https://clickup.com/api,Not found,oauth,mcp server,Needs verification
+Coda,Productivity,https://coda.io/developers,rest api,Not found,Not found,Needs verification
+Smartsheet,Productivity,https://smartsheet.com/developers,api documentation,Not found,mcp server,Needs verification
+Harvest,Productivity,https://help.getharvest.com/api-v2,Not found,authentication,Not found,Needs verification
+Stripe,Finance and Fintech,https://docs.stripe.com/api,api reference,authentication,Not found,Needs verification
+Plaid,Finance and Fintech,https://plaid.com/docs,api reference,Not found,mcp server,Needs verification
+Binance,Finance and Fintech,https://developers.binance.com,Not found,Not found,Not found,Needs verification
+Paygent Connect,Finance and Fintech,https://www.nmi.com,Not found,Not found,Not found,Needs verification
+iPayX,Finance and Fintech,https://ipayx.ai/docs,Not found,Not found,Not found,Needs verification
+QuickBooks,Finance and Fintech,https://developer.intuit.com,Not found,Not found,Not found,Needs verification
+Xero,Finance and Fintech,https://developer.xero.com,Not found,Not found,Not found,Needs verification
+Brex,Finance and Fintech,https://developer.brex.com,api documentation,Not found,Not found,Needs verification
+Ramp,Finance and Fintech,https://docs.ramp.com,api documentation,Not found,Not found,Needs verification
+PitchBook,Finance and Fintech,https://pitchbook.com,Not found,Not found,Not found,Needs verification
+NotebookLM,AI and Media,https://cloud.google.com/gemini,developer api,Not found,Not found,Needs verification
+Otter AI,AI and Media,https://help.otter.ai,Not found,Not found,Not found,Needs verification
+Fathom,AI and Media,https://fathom.video,Not found,Not found,Not found,Needs verification
+Consensus,AI and Media,https://consensus.app,Not found,Not found,Not found,Needs verification
+Reducto,AI and Media,https://docs.reducto.ai,Not found,Not found,Not found,Needs verification
+Devin,AI and Media,https://docs.devin.ai,Not found,Not found,Not found,Needs verification
+Higgsfield,AI and Media,https://higgsfield.ai/cli,Not found,Not found,Not found,Needs verification
+Mermaid CLI,AI and Media,https://github.com/mermaid-js/mermaid-cli,Not found,Not found,Not found,Needs verification
+YouTube Transcript,AI and Media,https://transcriptapi.com,rest api,Not found,Not found,Needs verification
+Grain,AI and Media,https://grain.com,Not found,Not found,Not found,Needs verification

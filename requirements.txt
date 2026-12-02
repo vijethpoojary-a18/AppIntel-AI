@@ -1,0 +1,8 @@
+composio
+openai
+python-dotenv
+pandas
+requests
+beautifulsoup4
+pydantic
+tqdm
