@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>AppIntel AI Dashboard</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    margin: 0;
+    padding: 25px;
+    color: #222;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+.card h2 {
+    color: #2563eb;
+    font-size: 30px;
+}
+
+section {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+}
+
+input, select {
+    padding: 12px;
+    margin: 8px 5px 15px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+th {
+    background: #172554;
+    color: white;
+}
+
+tr:hover {
+    background: #f1f5f9;
+}
+
+.bar {
+    background: #2563eb;
+    height: 12px;
+    border-radius: 5px;
+    margin: 8px 0 15px;
+}
+
+.note {
+    color: #666;
+    font-size: 13px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>AppIntel AI</h1>
+<p>Automated API Research and Discovery Dashboard</p>
+<p>Research coverage: 100 applications across 10 categories</p>
+</header>
+
+<div class="cards">
+<div class="card">
+<h3>Total Applications</h3>
+<h2 id="total"></h2>
+</div>
+
+<div class="card">
+<h3>Categories</h3>
+<h2 id="categories"></h2>
+</div>
+
+<div class="card">
+<h3>API Signals</h3>
+<h2 id="api"></h2>
+</div>
+
+<div class="card">
+<h3>Authentication Signals</h3>
+<h2 id="auth"></h2>
+</div>
+
+<div class="card">
+<h3>MCP Signals</h3>
+<h2 id="mcp"></h2>
+</div>
+</div>
+
+<section>
+<h2>Category Distribution</h2>
+<div id="categoryChart"></div>
+</section>
+
+<section>
+<h2>Research Results</h2>
+
+<input
+    type="text"
+    id="search"
+    placeholder="Search applications..."
+    onkeyup="filterTable()"
+>
+
+<select id="categoryFilter" onchange="filterTable()">
+<option value="">All Categories</option>
+</select>
+
+<select id="apiFilter" onchange="filterTable()">
+<option value="">All API Signals</option>
+<option value="Detected">API Signal Detected</option>
+<option value="Not found">API Signal Not Found</option>
+</select>
+
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Application</th>
+<th>Category</th>
+<th>API Signal</th>
+<th>Authentication</th>
+<th>MCP Signal</th>
+</tr>
+</thead>
+
+<tbody id="appTable"></tbody>
+</table>
+</div>
+
+<p class="note">
+Search and filters display the extracted research signals.
+</p>
+</section>
+
+<section>
+<h3>Research Methodology</h3>
+<p>
+AppIntel AI collects application documentation, extracts page
+information, and identifies API, authentication and MCP-related
+keywords. A sample of 10 applications is also manually reviewed.
+</p>
+
+<p class="note">
+A missing keyword is not proof that a feature is unavailable.
+All detected signals require evidence-based verification.
+</p>
+</section>
+
+<script>
+
+const apps = [{"app_name": "Salesforce", "category": "CRM and Sales", "documentation_url": "https://developer.salesforce.com/docs/platform/api-rest/guide/intro-rest.html", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "HubSpot", "category": "CRM and Sales", "documentation_url": "https://developers.hubspot.com/docs/api/overview", "api_signal": "api reference", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Pipedrive", "category": "CRM and Sales", "documentation_url": "https://developers.pipedrive.com", "api_signal": "api reference", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Attio", "category": "CRM and Sales", "documentation_url": "https://docs.attio.com", "api_signal": "rest api", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Twenty", "category": "CRM and Sales", "documentation_url": "https://docs.twenty.com/developers/extend/api", "api_signal": "api reference", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Podio", "category": "CRM and Sales", "documentation_url": "https://developers.podio.com", "api_signal": "api documentation", "authentication_signal": "api key", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Zoho CRM", "category": "CRM and Sales", "documentation_url": "https://www.zoho.com/crm/developer/docs/", "api_signal": "graphql api", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Close", "category": "CRM and Sales", "documentation_url": "https://developer.close.com", "api_signal": "api documentation", "authentication_signal": "oauth 2.0", "mcp_signal": "model context protocol", "research_status": "Needs verification"}, {"app_name": "Copper", "category": "CRM and Sales", "documentation_url": "https://developer.copper.com", "api_signal": "developer api", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "DealCloud", "category": "CRM and Sales", "documentation_url": "https://api.docs.dealcloud.com", "api_signal": "api reference", "authentication_signal": "api key", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Zendesk", "category": "Support and Helpdesk", "documentation_url": "https://developer.zendesk.com", "api_signal": "api reference", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Intercom", "category": "Support and Helpdesk", "documentation_url": "https://developers.intercom.com", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Freshdesk", "category": "Support and Helpdesk", "documentation_url": "https://developers.freshdesk.com", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Front", "category": "Support and Helpdesk", "documentation_url": "https://dev.frontapp.com", "api_signal": "api reference", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Pylon", "category": "Support and Helpdesk", "documentation_url": "https://docs.usepylon.com", "api_signal": "Not found", "authentication_signal": "authentication", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "LiveAgent", "category": "Support and Helpdesk", "documentation_url": "https://www.liveagent.com/api/", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Plain", "category": "Support and Helpdesk", "documentation_url": "https://www.plain.com/docs", "api_signal": "api reference", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Help Scout", "category": "Support and Helpdesk", "documentation_url": "https://developer.helpscout.com", "api_signal": "api documentation", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Gorgias", "category": "Support and Helpdesk", "documentation_url": "https://developers.gorgias.com", "api_signal": "api documentation", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Gladly", "category": "Support and Helpdesk", "documentation_url": "https://developer.gladly.com", "api_signal": "developer api", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Slack", "category": "Communications and Messaging", "documentation_url": "https://api.slack.com", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "mcp server", "research_status": "Needs verification"}, {"app_name": "Twilio", "category": "Communications and Messaging", "documentation_url": "https://www.twilio.com/docs", "api_signal": "api reference", "authentication_signal": "authentication", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Zoho Cliq", "category": "Communications and Messaging", "documentation_url": "https://www.zoho.com/cliq/help/restapi/", "api_signal": "api documentation", "authentication_signal": "oauth 2.0", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Lark", "category": "Communications and Messaging", "documentation_url": "https://open.larksuite.com", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Pumble", "category": "Communications and Messaging", "documentation_url": "https://pumble.com/api", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Discord", "category": "Communications and Messaging", "documentation_url": "https://discord.com/developers/docs", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Telegram", "category": "Communications and Messaging", "documentation_url": "https://core.telegram.org", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "WhatsApp Business", "category": "Communications and Messaging", "documentation_url": "https://developers.facebook.com/docs/whatsapp", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Aircall", "category": "Communications and Messaging", "documentation_url": "https://developer.aircall.io", "api_signal": "api reference", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Vonage", "category": "Communications and Messaging", "documentation_url": "https://developer.vonage.com", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Google Ads", "category": "Marketing and Advertising", "documentation_url": "https://developers.google.com/google-ads", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Meta Ads", "category": "Marketing and Advertising", "documentation_url": "https://developers.facebook.com/docs/marketing-apis", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "LinkedIn Ads", "category": "Marketing and Advertising", "documentation_url": "https://learn.microsoft.com/linkedin/marketing", "api_signal": "Not found", "authentication_signal": "authentication", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "GoHighLevel", "category": "Marketing and Advertising", "documentation_url": "https://highlevel.stoplight.io", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Mailchimp", "category": "Marketing and Advertising", "documentation_url": "https://mailchimp.com/developer", "api_signal": "api reference", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Klaviyo", "category": "Marketing and Advertising", "documentation_url": "https://developers.klaviyo.com", "api_signal": "api reference", "authentication_signal": "Not found", "mcp_signal": "mcp server", "research_status": "Needs verification"}, {"app_name": "systeme.io", "category": "Marketing and Advertising", "documentation_url": "https://systeme.io", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Pinterest", "category": "Marketing and Advertising", "documentation_url": "https://developers.pinterest.com", "api_signal": "rest api", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Threads", "category": "Marketing and Advertising", "documentation_url": "https://developers.facebook.com/docs/threads", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "SendGrid", "category": "Marketing and Advertising", "documentation_url": "https://www.twilio.com/docs/sendgrid", "api_signal": "api reference", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Shopify", "category": "Ecommerce", "documentation_url": "https://shopify.dev", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "WooCommerce", "category": "Ecommerce", "documentation_url": "https://woocommerce.com/document/woocommerce-rest-api", "api_signal": "api documentation", "authentication_signal": "api key", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "BigCommerce", "category": "Ecommerce", "documentation_url": "https://developer.bigcommerce.com", "api_signal": "api reference", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Salesforce Commerce Cloud", "category": "Ecommerce", "documentation_url": "https://developer.salesforce.com/docs/commerce", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Magento", "category": "Ecommerce", "documentation_url": "https://developer.adobe.com/commerce", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Squarespace", "category": "Ecommerce", "documentation_url": "https://developers.squarespace.com", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Ecwid", "category": "Ecommerce", "documentation_url": "https://api-docs.ecwid.com", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Gumroad", "category": "Ecommerce", "documentation_url": "https://gumroad.com/api", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Amazon Selling Partner", "category": "Ecommerce", "documentation_url": "https://developer-docs.amazon.com/sp-api", "api_signal": "api documentation", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Fanbasis", "category": "Ecommerce", "documentation_url": "https://fanbasis.com", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "DataForSEO", "category": "Data and SEO", "documentation_url": "https://docs.dataforseo.com", "api_signal": "api reference", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "SE Ranking", "category": "Data and SEO", "documentation_url": "https://seranking.com/api", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Ahrefs", "category": "Data and SEO", "documentation_url": "https://ahrefs.com/api", "api_signal": "rest api", "authentication_signal": "api key", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "MrScraper", "category": "Data and SEO", "documentation_url": "https://docs.mrscraper.com", "api_signal": "api reference", "authentication_signal": "Not found", "mcp_signal": "mcp server", "research_status": "Needs verification"}, {"app_name": "Apify", "category": "Data and SEO", "documentation_url": "https://docs.apify.com", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Firecrawl", "category": "Data and SEO", "documentation_url": "https://docs.firecrawl.dev", "api_signal": "api reference", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Bright Data", "category": "Data and SEO", "documentation_url": "https://docs.brightdata.com", "api_signal": "api reference", "authentication_signal": "api key", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Sherlock", "category": "Data and SEO", "documentation_url": "https://github.com/sherlock-project/sherlock", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Waterfall.io", "category": "Data and SEO", "documentation_url": "https://waterfall.io", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Clay", "category": "Data and SEO", "documentation_url": "https://university.clay.com", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "GitHub", "category": "Developer and Infrastructure", "documentation_url": "https://docs.github.com/rest", "api_signal": "api documentation", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Vercel", "category": "Developer and Infrastructure", "documentation_url": "https://vercel.com/docs/rest-api", "api_signal": "api reference", "authentication_signal": "authentication", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Netlify", "category": "Developer and Infrastructure", "documentation_url": "https://docs.netlify.com/api", "api_signal": "api reference", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Cloudflare", "category": "Developer and Infrastructure", "documentation_url": "https://developers.cloudflare.com/api", "api_signal": "api reference", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Supabase", "category": "Developer and Infrastructure", "documentation_url": "https://supabase.com/docs", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Neo4j", "category": "Developer and Infrastructure", "documentation_url": "https://neo4j.com/docs/api", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Snowflake", "category": "Developer and Infrastructure", "documentation_url": "https://docs.snowflake.com", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "MongoDB Atlas", "category": "Developer and Infrastructure", "documentation_url": "https://www.mongodb.com/docs/atlas/api", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Datadog", "category": "Developer and Infrastructure", "documentation_url": "https://docs.datadoghq.com/api", "api_signal": "api reference", "authentication_signal": "oauth", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Sentry", "category": "Developer and Infrastructure", "documentation_url": "https://docs.sentry.io/api", "api_signal": "api reference", "authentication_signal": "authentication", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Notion", "category": "Productivity", "documentation_url": "https://developers.notion.com", "api_signal": "api reference", "authentication_signal": "oauth", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Airtable", "category": "Productivity", "documentation_url": "https://airtable.com/developers", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Linear", "category": "Productivity", "documentation_url": "https://developers.linear.app", "api_signal": "graphql api", "authentication_signal": "oauth 2.0", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Jira", "category": "Productivity", "documentation_url": "https://developer.atlassian.com", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Asana", "category": "Productivity", "documentation_url": "https://developers.asana.com", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Monday.com", "category": "Productivity", "documentation_url": "https://developer.monday.com", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "ClickUp", "category": "Productivity", "documentation_url": "https://clickup.com/api", "api_signal": "Not found", "authentication_signal": "oauth", "mcp_signal": "mcp server", "research_status": "Needs verification"}, {"app_name": "Coda", "category": "Productivity", "documentation_url": "https://coda.io/developers", "api_signal": "rest api", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Smartsheet", "category": "Productivity", "documentation_url": "https://smartsheet.com/developers", "api_signal": "api documentation", "authentication_signal": "Not found", "mcp_signal": "mcp server", "research_status": "Needs verification"}, {"app_name": "Harvest", "category": "Productivity", "documentation_url": "https://help.getharvest.com/api-v2", "api_signal": "Not found", "authentication_signal": "authentication", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Stripe", "category": "Finance and Fintech", "documentation_url": "https://docs.stripe.com/api", "api_signal": "api reference", "authentication_signal": "authentication", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Plaid", "category": "Finance and Fintech", "documentation_url": "https://plaid.com/docs", "api_signal": "api reference", "authentication_signal": "Not found", "mcp_signal": "mcp server", "research_status": "Needs verification"}, {"app_name": "Binance", "category": "Finance and Fintech", "documentation_url": "https://developers.binance.com", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Paygent Connect", "category": "Finance and Fintech", "documentation_url": "https://www.nmi.com", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "iPayX", "category": "Finance and Fintech", "documentation_url": "https://ipayx.ai/docs", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "QuickBooks", "category": "Finance and Fintech", "documentation_url": "https://developer.intuit.com", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Xero", "category": "Finance and Fintech", "documentation_url": "https://developer.xero.com", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Brex", "category": "Finance and Fintech", "documentation_url": "https://developer.brex.com", "api_signal": "api documentation", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Ramp", "category": "Finance and Fintech", "documentation_url": "https://docs.ramp.com", "api_signal": "api documentation", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "PitchBook", "category": "Finance and Fintech", "documentation_url": "https://pitchbook.com", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "NotebookLM", "category": "AI and Media", "documentation_url": "https://cloud.google.com/gemini", "api_signal": "developer api", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Otter AI", "category": "AI and Media", "documentation_url": "https://help.otter.ai", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Fathom", "category": "AI and Media", "documentation_url": "https://fathom.video", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Consensus", "category": "AI and Media", "documentation_url": "https://consensus.app", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Reducto", "category": "AI and Media", "documentation_url": "https://docs.reducto.ai", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Devin", "category": "AI and Media", "documentation_url": "https://docs.devin.ai", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Higgsfield", "category": "AI and Media", "documentation_url": "https://higgsfield.ai/cli", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Mermaid CLI", "category": "AI and Media", "documentation_url": "https://github.com/mermaid-js/mermaid-cli", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "YouTube Transcript", "category": "AI and Media", "documentation_url": "https://transcriptapi.com", "api_signal": "rest api", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}, {"app_name": "Grain", "category": "AI and Media", "documentation_url": "https://grain.com", "api_signal": "Not found", "authentication_signal": "Not found", "mcp_signal": "Not found", "research_status": "Needs verification"}];
+const categories = {"CRM and Sales": 10, "Support and Helpdesk": 10, "Communications and Messaging": 10, "Marketing and Advertising": 10, "Ecommerce": 10, "Data and SEO": 10, "Developer and Infrastructure": 10, "Productivity": 10, "Finance and Fintech": 10, "AI and Media": 10};
+
+const apiCount = 46;
+const authCount = 18;
+const mcpCount = 7;
+
+document.getElementById("total").innerText = apps.length;
+document.getElementById("categories").innerText =
+    Object.keys(categories).length;
+
+document.getElementById("api").innerText = apiCount;
+document.getElementById("auth").innerText = authCount;
+document.getElementById("mcp").innerText = mcpCount;
+
+// Category chart
+const chart = document.getElementById("categoryChart");
+
+for (const [name, count] of Object.entries(categories)) {
+    const percentage = (count / apps.length) * 100;
+
+    chart.innerHTML += `
+        <p>${name} (${count})</p>
+        <div class="bar" style="width:${percentage}%"></div>
+    `;
+}
+
+// Category filters
+const categoryFilter = document.getElementById("categoryFilter");
+
+Object.keys(categories).forEach(category => {
+    categoryFilter.innerHTML +=
+        `<option value="${category}">${category}</option>`;
+});
+
+// Application table
+function filterTable() {
+
+    const search = document.getElementById("search")
+        .value.toLowerCase();
+
+    const category = categoryFilter.value;
+
+    const apiFilter = document.getElementById("apiFilter").value;
+
+    const table = document.getElementById("appTable");
+
+    table.innerHTML = "";
+
+    apps.filter(app => {
+
+        const matchesSearch =
+            app.app_name.toLowerCase().includes(search);
+
+        const matchesCategory =
+            !category || app.category === category;
+
+        const matchesAPI =
+            !apiFilter ||
+            (apiFilter === "Detected"
+                ? app.api_signal !== "Not found"
+                : app.api_signal === "Not found");
+
+        return matchesSearch && matchesCategory && matchesAPI;
+
+    }).forEach(app => {
+
+        const row = document.createElement("tr");
+
+        [
+            app.app_name,
+            app.category,
+            app.api_signal,
+            app.authentication_signal,
+            app.mcp_signal
+        ].forEach(value => {
+
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+
+        });
+
+        table.appendChild(row);
+
+    });
+}
+
+filterTable();
+
+</script>
+
+</body>
+</html>
