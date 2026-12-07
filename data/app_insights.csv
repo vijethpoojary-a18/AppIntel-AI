@@ -1,0 +1,101 @@
+id,app_name,category,website,documentation_url,api_keyword_signal,auth_keyword_signal,mcp_keyword_signal,official_domain_match,evidence_records,research_priority
+1,Salesforce,CRM and Sales,https://salesforce.com,https://developer.salesforce.com/docs/platform/api-rest/guide/intro-rest.html,True,False,False,True,5,Medium
+2,HubSpot,CRM and Sales,https://hubspot.com,https://developers.hubspot.com/docs/api/overview,True,False,False,True,5,Medium
+3,Pipedrive,CRM and Sales,https://pipedrive.com,https://developers.pipedrive.com,True,True,False,True,5,Medium
+4,Attio,CRM and Sales,https://attio.com,https://docs.attio.com,True,False,False,True,5,Medium
+5,Twenty,CRM and Sales,https://twenty.com,https://docs.twenty.com/developers/extend/api,True,True,False,True,5,Medium
+6,Podio,CRM and Sales,https://podio.com,https://developers.podio.com,True,False,False,True,5,Medium
+7,Zoho CRM,CRM and Sales,https://zoho.com/crm,https://www.zoho.com/crm/developer/docs/,True,False,True,True,5,Medium
+8,Close,CRM and Sales,https://close.com,https://developer.close.com,True,True,True,True,5,Low
+9,Copper,CRM and Sales,https://copper.com,https://developer.copper.com,True,True,False,True,5,Medium
+10,DealCloud,CRM and Sales,https://dealcloud.com,https://api.docs.dealcloud.com,True,True,False,True,5,Medium
+11,Zendesk,Support and Helpdesk,https://zendesk.com,https://developer.zendesk.com,True,False,False,True,5,Medium
+12,Intercom,Support and Helpdesk,https://intercom.com,https://developers.intercom.com,True,True,False,True,5,Medium
+13,Freshdesk,Support and Helpdesk,https://freshdesk.com,https://developers.freshdesk.com,True,False,False,True,5,Medium
+14,Front,Support and Helpdesk,https://front.com,https://dev.frontapp.com,True,False,False,True,5,Medium
+15,Pylon,Support and Helpdesk,https://usepylon.com,https://docs.usepylon.com,True,True,False,True,5,Medium
+16,LiveAgent,Support and Helpdesk,https://liveagent.com,https://www.liveagent.com/api/,True,False,False,True,5,Medium
+17,Plain,Support and Helpdesk,https://plain.com,https://www.plain.com/docs,True,False,False,True,5,Medium
+18,Help Scout,Support and Helpdesk,https://helpscout.com,https://developer.helpscout.com,True,True,False,True,5,Medium
+19,Gorgias,Support and Helpdesk,https://gorgias.com,https://developers.gorgias.com,True,False,False,True,5,Medium
+20,Gladly,Support and Helpdesk,https://gladly.com,https://developer.gladly.com,True,True,False,True,5,Medium
+21,Slack,Communications and Messaging,https://slack.com,https://api.slack.com,True,False,False,True,5,Medium
+22,Twilio,Communications and Messaging,https://twilio.com,https://www.twilio.com/docs,True,True,False,True,5,Medium
+23,Zoho Cliq,Communications and Messaging,https://zoho.com/cliq,https://www.zoho.com/cliq/help/restapi/,True,True,False,True,5,Medium
+24,Lark,Communications and Messaging,https://larksuite.com,https://open.larksuite.com,True,False,False,True,5,Medium
+25,Pumble,Communications and Messaging,https://pumble.com,https://pumble.com/api,True,True,False,True,5,Medium
+26,Discord,Communications and Messaging,https://discord.com,https://discord.com/developers/docs,True,False,False,True,5,Medium
+27,Telegram,Communications and Messaging,https://telegram.org,https://core.telegram.org,True,False,False,True,5,Medium
+28,WhatsApp Business,Communications and Messaging,https://business.whatsapp.com,https://developers.facebook.com/docs/whatsapp,True,False,False,False,5,Medium
+29,Aircall,Communications and Messaging,https://aircall.io,https://developer.aircall.io,True,True,False,True,5,Medium
+30,Vonage,Communications and Messaging,https://vonage.com,https://developer.vonage.com,True,False,False,True,5,Medium
+31,Google Ads,Marketing and Advertising,https://ads.google.com,https://developers.google.com/google-ads,True,False,False,False,5,Medium
+32,Meta Ads,Marketing and Advertising,https://facebook.com/business,https://developers.facebook.com/docs/marketing-apis,True,True,False,True,5,Medium
+33,LinkedIn Ads,Marketing and Advertising,https://linkedin.com,https://learn.microsoft.com/linkedin/marketing,True,False,False,True,5,Medium
+34,GoHighLevel,Marketing and Advertising,https://gohighlevel.com,https://highlevel.stoplight.io,True,False,False,True,5,Medium
+35,Mailchimp,Marketing and Advertising,https://mailchimp.com,https://mailchimp.com/developer,True,True,False,True,5,Medium
+36,Klaviyo,Marketing and Advertising,https://klaviyo.com,https://developers.klaviyo.com,True,True,False,True,5,Medium
+37,systeme.io,Marketing and Advertising,https://systeme.io,https://systeme.io,True,False,False,True,5,Medium
+38,Pinterest,Marketing and Advertising,https://pinterest.com,https://developers.pinterest.com,True,False,False,True,5,Medium
+39,Threads,Marketing and Advertising,https://threads.net,https://developers.facebook.com/docs/threads,True,True,False,False,5,Medium
+40,SendGrid,Marketing and Advertising,https://sendgrid.com,https://www.twilio.com/docs/sendgrid,True,False,False,True,5,Medium
+41,Shopify,Ecommerce,https://shopify.com,https://shopify.dev,True,True,False,True,5,Medium
+42,WooCommerce,Ecommerce,https://woocommerce.com,https://woocommerce.com/document/woocommerce-rest-api,True,True,False,True,5,Medium
+43,BigCommerce,Ecommerce,https://bigcommerce.com,https://developer.bigcommerce.com,True,True,False,True,5,Medium
+44,Salesforce Commerce Cloud,Ecommerce,https://salesforce.com,https://developer.salesforce.com/docs/commerce,True,False,False,True,5,Medium
+45,Magento,Ecommerce,https://business.adobe.com/products/magento/magento-commerce.html,https://developer.adobe.com/commerce,True,False,False,False,5,Medium
+46,Squarespace,Ecommerce,https://squarespace.com,https://developers.squarespace.com,True,True,True,True,5,Low
+47,Ecwid,Ecommerce,https://ecwid.com,https://api-docs.ecwid.com,True,True,False,True,5,Medium
+48,Gumroad,Ecommerce,https://gumroad.com,https://gumroad.com/api,True,True,False,True,5,Medium
+49,Amazon Selling Partner,Ecommerce,https://sell.amazon.com,https://developer-docs.amazon.com/sp-api,True,False,False,True,5,Medium
+50,Fanbasis,Ecommerce,https://fanbasis.com,https://fanbasis.com,True,False,False,True,5,Medium
+51,DataForSEO,Data and SEO,https://dataforseo.com,https://docs.dataforseo.com,True,False,False,True,5,Medium
+52,SE Ranking,Data and SEO,https://seranking.com,https://seranking.com/api,True,False,False,True,5,Medium
+53,Ahrefs,Data and SEO,https://ahrefs.com,https://ahrefs.com/api,True,True,False,True,5,Medium
+54,MrScraper,Data and SEO,https://mrscraper.com,https://docs.mrscraper.com,True,True,False,True,5,Medium
+55,Apify,Data and SEO,https://apify.com,https://docs.apify.com,True,False,False,True,5,Medium
+56,Firecrawl,Data and SEO,https://firecrawl.dev,https://docs.firecrawl.dev,True,True,False,True,5,Medium
+57,Bright Data,Data and SEO,https://brightdata.com,https://docs.brightdata.com,True,True,False,True,5,Medium
+58,Sherlock,Data and SEO,https://github.com/sherlock-project/sherlock,https://github.com/sherlock-project/sherlock,True,True,False,False,5,Medium
+59,Waterfall.io,Data and SEO,https://waterfall.io,https://waterfall.io,True,True,False,True,5,Medium
+60,Clay,Data and SEO,https://clay.com,https://university.clay.com,True,False,False,True,5,Medium
+61,GitHub,Developer and Infrastructure,https://github.com,https://docs.github.com/rest,True,True,False,True,5,Medium
+62,Vercel,Developer and Infrastructure,https://vercel.com,https://vercel.com/docs/rest-api,True,True,True,True,5,Low
+63,Netlify,Developer and Infrastructure,https://netlify.com,https://docs.netlify.com/api,True,True,False,True,5,Medium
+64,Cloudflare,Developer and Infrastructure,https://cloudflare.com,https://developers.cloudflare.com/api,True,True,False,True,5,Medium
+65,Supabase,Developer and Infrastructure,https://supabase.com,https://supabase.com/docs,True,True,False,True,5,Medium
+66,Neo4j,Developer and Infrastructure,https://neo4j.com,https://neo4j.com/docs/api,True,False,False,True,5,Medium
+67,Snowflake,Developer and Infrastructure,https://snowflake.com,https://docs.snowflake.com,True,False,False,True,5,Medium
+68,MongoDB Atlas,Developer and Infrastructure,https://mongodb.com,https://www.mongodb.com/docs/atlas/api,True,True,False,True,5,Medium
+69,Datadog,Developer and Infrastructure,https://datadoghq.com,https://docs.datadoghq.com/api,True,True,False,True,5,Medium
+70,Sentry,Developer and Infrastructure,https://sentry.io,https://docs.sentry.io/api,True,False,False,True,5,Medium
+71,Notion,Productivity,https://notion.so,https://developers.notion.com,True,True,False,False,5,Medium
+72,Airtable,Productivity,https://airtable.com,https://airtable.com/developers,True,False,False,True,5,Medium
+73,Linear,Productivity,https://linear.app,https://developers.linear.app,True,True,True,True,5,Low
+74,Jira,Productivity,https://atlassian.com/software/jira,https://developer.atlassian.com,True,False,False,True,5,Medium
+75,Asana,Productivity,https://asana.com,https://developers.asana.com,True,False,False,True,5,Medium
+76,Monday.com,Productivity,https://monday.com,https://developer.monday.com,True,False,False,True,5,Medium
+77,ClickUp,Productivity,https://clickup.com,https://clickup.com/api,True,False,False,True,5,Medium
+78,Coda,Productivity,https://coda.io,https://coda.io/developers,True,True,False,True,5,Medium
+79,Smartsheet,Productivity,https://smartsheet.com,https://smartsheet.com/developers,True,True,True,True,5,Low
+80,Harvest,Productivity,https://getharvest.com,https://help.getharvest.com/api-v2,True,True,False,True,5,Medium
+81,Stripe,Finance and Fintech,https://stripe.com,https://docs.stripe.com/api,True,False,False,True,5,Medium
+82,Plaid,Finance and Fintech,https://plaid.com,https://plaid.com/docs,True,False,False,True,5,Medium
+83,Binance,Finance and Fintech,https://binance.com,https://developers.binance.com,True,False,False,True,5,Medium
+84,Paygent Connect,Finance and Fintech,https://www.paygent.co.jp,https://www.nmi.com,True,False,False,False,5,Medium
+85,iPayX,Finance and Fintech,https://ipayx.ai,https://ipayx.ai/docs,True,False,False,False,5,Medium
+86,QuickBooks,Finance and Fintech,https://quickbooks.intuit.com,https://developer.intuit.com,True,False,False,False,5,Medium
+87,Xero,Finance and Fintech,https://xero.com,https://developer.xero.com,True,False,False,True,5,Medium
+88,Brex,Finance and Fintech,https://brex.com,https://developer.brex.com,True,False,False,True,5,Medium
+89,Ramp,Finance and Fintech,https://ramp.com,https://docs.ramp.com,True,True,False,True,5,Medium
+90,PitchBook,Finance and Fintech,https://pitchbook.com,https://pitchbook.com,True,True,False,True,5,Medium
+91,NotebookLM,AI and Media,https://notebooklm.google,https://cloud.google.com/gemini,True,False,False,False,5,Medium
+92,Otter AI,AI and Media,https://otter.ai,https://help.otter.ai,True,False,False,True,5,Medium
+93,Fathom,AI and Media,https://fathom.video,https://fathom.video,True,True,False,True,5,Medium
+94,Consensus,AI and Media,https://consensus.app,https://consensus.app,True,True,False,True,5,Medium
+95,Reducto,AI and Media,https://reducto.ai,https://docs.reducto.ai,True,False,False,True,5,Medium
+96,Devin,AI and Media,https://devin.ai,https://docs.devin.ai,True,True,True,True,5,Low
+97,Higgsfield,AI and Media,https://higgsfield.ai,https://higgsfield.ai/cli,True,True,False,True,5,Medium
+98,Mermaid CLI,AI and Media,https://github.com/mermaid-js/mermaid-cli,https://github.com/mermaid-js/mermaid-cli,True,False,False,True,5,Medium
+99,YouTube Transcript,AI and Media,https://transcriptapi.com,https://transcriptapi.com,False,False,False,False,0,High
+100,Grain,AI and Media,https://grain.com,https://grain.com,False,False,False,False,0,High
